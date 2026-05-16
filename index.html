@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gofit Coach Asad — Premium Fitness Platform</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap');
+
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --gold:#C9A84C;--gold-light:#F0D080;--gold-dark:#8B6914;
+    --bg-dark:#0A0A0F;--bg-card:#111118;--bg-card2:#16161F;
+    --text-main:#F0EDE8;--text-muted:#8A8799;--text-gold:#C9A84C;
+    --accent:#C9A84C;--red:#E24B4A;--green:#3B9E3B;--blue:#378ADD;
+    --border:#2A2835;
+  }
+  body{font-family:'Inter',sans-serif;background:var(--bg-dark);color:var(--text-main);min-height:100vh;overflow-x:hidden}
+
+  /* ===== LOGIN PAGE ===== */
+  #loginPage{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;padding:2rem;background:radial-gradient(ellipse at 50% 0%,#1a1520 0%,#0A0A0F 60%)}
+  .logo-area{text-align:center;margin-bottom:2.5rem}
+  .logo-flame{font-size:3rem;margin-bottom:0.5rem;filter:drop-shadow(0 0 20px #C9A84C88)}
+  .logo-title{font-family:'Bebas Neue',sans-serif;font-size:2.8rem;letter-spacing:4px;background:linear-gradient(135deg,#F0D080,#C9A84C,#8B6914);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1}
+  .logo-sub{font-family:'Rajdhani',sans-serif;font-size:1rem;letter-spacing:6px;color:var(--text-muted);text-transform:uppercase;margin-top:0.3rem}
+  .login-card{background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:2.5rem;width:100%;max-width:420px;box-shadow:0 20px 60px #00000088}
+  .login-tabs{display:flex;gap:0;margin-bottom:2rem;border-bottom:1px solid var(--border)}
+  .login-tab{flex:1;padding:0.75rem;text-align:center;cursor:pointer;font-family:'Rajdhani',sans-serif;font-size:1rem;font-weight:600;letter-spacing:2px;color:var(--text-muted);border-bottom:2px solid transparent;transition:all 0.2s}
+  .login-tab.active{color:var(--gold);border-bottom-color:var(--gold)}
+  .input-group{margin-bottom:1.25rem}
+  .input-label{font-size:12px;color:var(--text-muted);letter-spacing:1px;margin-bottom:0.4rem;display:block;text-transform:uppercase}
+  .inp{width:100%;background:#0D0D14;border:1px solid var(--border);border-radius:8px;padding:0.75rem 1rem;color:var(--text-main);font-size:0.95rem;font-family:'Inter',sans-serif;outline:none;transition:border 0.2s}
+  .inp:focus{border-color:var(--gold)}
+  .btn-login{width:100%;padding:0.875rem;background:linear-gradient(135deg,#C9A84C,#8B6914);border:none;border-radius:8px;color:#0A0A0F;font-family:'Rajdhani',sans-serif;font-size:1.1rem;font-weight:700;letter-spacing:2px;cursor:pointer;transition:opacity 0.2s;margin-top:0.5rem}
+  .btn-login:hover{opacity:0.9}
+  .contact-line{text-align:center;margin-top:1.5rem;font-size:13px;color:var(--text-muted)}
+  .contact-line a{color:var(--gold);text-decoration:none}
+  .divider-line{border:none;border-top:1px solid var(--border);margin:1.5rem 0}
+  .wa-btn{width:100%;padding:0.75rem;background:#25D366;border:none;border-radius:8px;color:#fff;font-family:'Rajdhani',sans-serif;font-size:1rem;font-weight:600;letter-spacing:1px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:opacity 0.2s}
+  .wa-btn:hover{opacity:0.88}
+
+  /* ===== APP SHELL ===== */
+  #app{display:none;flex-direction:column;min-height:100vh}
+  .top-bar{background:var(--bg-card);border-bottom:1px solid var(--border);padding:0 1.5rem;height:56px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100}
+  .top-logo{font-family:'Bebas Neue',sans-serif;font-size:1.4rem;letter-spacing:3px;background:linear-gradient(135deg,#F0D080,#C9A84C);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+  .top-right{display:flex;align-items:center;gap:12px}
+  .notif-btn{background:none;border:none;color:var(--text-muted);cursor:pointer;font-size:20px;position:relative}
+  .notif-dot{position:absolute;top:-2px;right:-2px;width:8px;height:8px;background:var(--red);border-radius:50%;border:2px solid var(--bg-card)}
+  .avatar{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#C9A84C,#8B6914);display:flex;align-items:center;justify-content:center;font-family:'Rajdhani',sans-serif;font-weight:700;font-size:0.85rem;color:#0A0A0F;cursor:pointer}
+  .logout-btn{background:none;border:1px solid var(--border);border-radius:6px;padding:4px 10px;color:var(--text-muted);font-size:12px;cursor:pointer;transition:all 0.2s}
+  .logout-btn:hover{border-color:var(--red);color:var(--red)}
+
+  /* ===== NAV ===== */
+  .nav-bar{background:var(--bg-card);border-bottom:1px solid var(--border);display:flex;overflow-x:auto;padding:0 1rem}
+  .nav-item{display:flex;align-items:center;gap:6px;padding:0.875rem 1rem;font-family:'Rajdhani',sans-serif;font-size:0.9rem;font-weight:600;letter-spacing:1px;color:var(--text-muted);cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;transition:all 0.2s}
+  .nav-item.active{color:var(--gold);border-bottom-color:var(--gold)}
+  .nav-item:hover{color:var(--text-main)}
+
+  /* ===== MAIN ===== */
+  .main{flex:1;padding:1.5rem;max-width:1200px;margin:0 auto;width:100%}
+  .page{display:none}
+  .page.active{display:block}
+  .page-title{font-family:'Bebas Neue',sans-serif;font-size:2rem;letter-spacing:3px;color:var(--gold);margin-bottom:1.5rem}
+
+  /* ===== CARDS ===== */
+  .card{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:1.25rem}
+  .stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1rem;margin-bottom:1.5rem}
+  .stat-card{background:var(--bg-card2);border:1px solid var(--border);border-radius:10px;padding:1rem 1.25rem}
+  .stat-val{font-family:'Bebas Neue',sans-serif;font-size:2.2rem;color:var(--gold);line-height:1}
+  .stat-lbl{font-size:12px;color:var(--text-muted);margin-top:4px;letter-spacing:1px;text-transform:uppercase}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+  @media(max-width:640px){.grid2{grid-template-columns:1fr}}
+
+  /* ===== VIDEO PAGE ===== */
+  .video-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1rem;margin-top:1rem}
+  .video-card{background:var(--bg-card2);border:1px solid var(--border);border-radius:12px;overflow:hidden;transition:border-color 0.2s}
+  .video-card:hover{border-color:var(--gold)}
+  .video-thumb{width:100%;aspect-ratio:16/9;background:linear-gradient(135deg,#1A1825,#12121A);display:flex;align-items:center;justify-content:center;position:relative;cursor:pointer}
+  .play-btn{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#C9A84C,#8B6914);display:flex;align-items:center;justify-content:center;font-size:20px;color:#0A0A0F}
+  .video-info{padding:0.875rem}
+  .video-title{font-family:'Rajdhani',sans-serif;font-weight:600;font-size:0.95rem;margin-bottom:4px}
+  .video-meta{font-size:12px;color:var(--text-muted);display:flex;gap:12px}
+  .video-actions{display:flex;gap:8px;margin-top:0.75rem;flex-wrap:wrap}
+  .btn-sm{padding:5px 12px;border-radius:6px;font-size:12px;font-family:'Rajdhani',sans-serif;font-weight:600;letter-spacing:1px;cursor:pointer;border:none;transition:opacity 0.2s;display:flex;align-items:center;gap:4px}
+  .btn-sm:hover{opacity:0.85}
+  .btn-gold{background:var(--gold);color:#0A0A0F}
+  .btn-outline{background:none;border:1px solid var(--border);color:var(--text-muted)}
+  .btn-green{background:#1a3a1a;color:#5cb85c;border:1px solid #2a5a2a}
+  .btn-red{background:#3a1a1a;color:#e24b4a;border:1px solid #5a2a2a}
+  .btn-wa{background:#1a3a25;color:#25D366;border:1px solid #25D36644}
+
+  /* ===== UPLOAD ZONE ===== */
+  .upload-zone{border:2px dashed var(--border);border-radius:12px;padding:3rem 2rem;text-align:center;cursor:pointer;transition:border-color 0.2s;margin-bottom:1rem}
+  .upload-zone:hover{border-color:var(--gold)}
+  .upload-icon{font-size:2.5rem;color:var(--text-muted);margin-bottom:0.75rem}
+  .upload-text{font-family:'Rajdhani',sans-serif;font-size:1rem;color:var(--text-muted)}
+
+  /* ===== VIDEO PLAYER MODAL ===== */
+  .modal-overlay{display:none;position:fixed;inset:0;background:#000000CC;z-index:999;align-items:center;justify-content:center;padding:1rem}
+  .modal-overlay.open{display:flex}
+  .modal-box{background:var(--bg-card);border:1px solid var(--border);border-radius:16px;width:100%;max-width:780px;overflow:hidden;max-height:95vh;overflow-y:auto}
+  .modal-header{padding:1rem 1.25rem;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:var(--bg-card);z-index:10}
+  .modal-title{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:1.1rem}
+  .close-btn{background:none;border:none;color:var(--text-muted);font-size:20px;cursor:pointer}
+  .video-player{background:#000;aspect-ratio:16/9;width:100%;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+  .player-bar{height:8px;background:#2A2835;border-radius:4px;margin:1rem 1.25rem 0.5rem;position:relative;cursor:pointer}
+  .player-progress{height:100%;background:var(--gold);border-radius:4px;transition:width 0.1s}
+  .yellow-marks{position:absolute;top:0;left:0;height:100%;width:100%;pointer-events:none}
+  .ym{position:absolute;height:100%;width:10px;background:#FFD70099;border-radius:2px}
+  .player-controls{display:flex;align-items:center;gap:12px;padding:0.5rem 1.25rem 1rem;flex-wrap:wrap}
+  .ctrl-btn{background:none;border:none;color:var(--text-muted);font-size:18px;cursor:pointer;transition:color 0.2s}
+  .ctrl-btn:hover{color:var(--gold)}
+  .time-display{font-size:13px;color:var(--text-muted);font-family:monospace}
+  .mark-btn{padding:6px 16px;background:#2a2010;border:1px solid var(--gold);border-radius:6px;color:var(--gold);font-size:12px;font-family:'Rajdhani',sans-serif;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:5px}
+  .mark-btn:hover{background:#3a3015}
+  .mark-tag{display:inline-flex;align-items:center;gap:5px;background:#2a2010;border:1px solid var(--gold-dark);border-radius:20px;padding:3px 10px;font-size:12px;color:var(--gold-light);margin:3px}
+
+  /* ===== DIET PAGE ===== */
+  .diet-day{background:var(--bg-card2);border:1px solid var(--border);border-radius:10px;padding:1rem;margin-bottom:1rem}
+  .diet-day-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:0.75rem}
+  .day-label{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:1rem;color:var(--gold)}
+  .meal-row{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid var(--border)}
+  .meal-row:last-child{border-bottom:none}
+  .meal-name{font-size:14px}
+  .meal-cal{font-size:12px;color:var(--text-muted)}
+  .progress-bar{height:4px;background:#2A2835;border-radius:2px;margin-top:8px;overflow:hidden}
+  .progress-fill{height:100%;border-radius:2px;background:linear-gradient(90deg,#C9A84C,#F0D080)}
+
+  /* ===== STUDENTS PAGE ===== */
+  .student-row{display:flex;align-items:center;gap:12px;padding:0.875rem;background:var(--bg-card2);border:1px solid var(--border);border-radius:10px;margin-bottom:8px;flex-wrap:wrap}
+  .s-avatar{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#1a2a3a,#0e1925);display:flex;align-items:center;justify-content:center;font-family:'Rajdhani',sans-serif;font-weight:700;color:var(--blue);font-size:0.9rem;flex-shrink:0}
+  .s-info{flex:1;min-width:140px}
+  .s-name{font-family:'Rajdhani',sans-serif;font-weight:600;font-size:0.95rem}
+  .s-meta{font-size:12px;color:var(--text-muted)}
+  .badge{padding:3px 10px;border-radius:20px;font-size:11px;font-family:'Rajdhani',sans-serif;font-weight:600;letter-spacing:1px}
+  .badge-active{background:#1a3a1a;color:#5cb85c}
+  .badge-new{background:#1a2a3a;color:var(--blue)}
+
+  /* ===== NOTIFICATIONS ===== */
+  .notif-item{display:flex;gap:12px;padding:0.875rem;border-bottom:1px solid var(--border)}
+  .notif-item:last-child{border-bottom:none}
+  .notif-icon{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+  .ni-dl{background:#1a3a1a;color:#5cb85c}
+  .ni-mark{background:#2a2010;color:var(--gold)}
+  .ni-star{background:#1a2a3a;color:var(--blue)}
+  .notif-text{font-size:13px;line-height:1.5;flex:1}
+  .notif-time{font-size:11px;color:var(--text-muted);margin-top:3px}
+
+  /* ===== STAR REVIEW ===== */
+  .stars{display:flex;gap:4px;cursor:pointer}
+  .star{font-size:22px;color:#2A2835;transition:color 0.15s}
+  .star.on{color:var(--gold)}
+  .review-box{width:100%;background:#0D0D14;border:1px solid var(--border);border-radius:8px;padding:0.75rem;color:var(--text-main);font-family:'Inter',sans-serif;font-size:0.9rem;resize:vertical;min-height:80px;outline:none;margin-top:0.75rem}
+  .review-box:focus{border-color:var(--gold)}
+
+  /* ===== FB HIGHLIGHT ===== */
+  .fb-highlight{background:linear-gradient(135deg,#1877F2,#0D5FCC);border-radius:12px;padding:1.25rem;display:flex;align-items:center;gap:14px;margin-bottom:1.5rem;cursor:pointer;transition:opacity 0.2s;text-decoration:none}
+  .fb-highlight:hover{opacity:0.9}
+  .fb-text{color:#fff}
+  .fb-text-main{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:1.05rem}
+  .fb-text-sub{font-size:12px;opacity:0.8}
+
+  /* ===== MISC ===== */
+  .section-head{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:1rem;letter-spacing:2px;color:var(--text-muted);text-transform:uppercase;margin-bottom:0.75rem;margin-top:1.5rem;border-bottom:1px solid var(--border);padding-bottom:0.5rem}
+  .role-badge{padding:3px 8px;border-radius:4px;font-size:11px;background:#2a2010;color:var(--gold);font-family:'Rajdhani',sans-serif;font-weight:600;letter-spacing:1px}
+  #toast{position:fixed;bottom:1.5rem;right:1.5rem;background:var(--bg-card);border:1px solid var(--gold);border-radius:10px;padding:0.75rem 1.25rem;font-size:13px;color:var(--text-main);z-index:9999;transform:translateY(100px);opacity:0;transition:all 0.3s;max-width:300px}
+  #toast.show{transform:translateY(0);opacity:1}
+  .add-btn{background:linear-gradient(135deg,#C9A84C,#8B6914);border:none;border-radius:8px;color:#0A0A0F;font-family:'Rajdhani',sans-serif;font-size:0.9rem;font-weight:700;letter-spacing:1px;cursor:pointer;padding:8px 18px;display:flex;align-items:center;gap:6px;transition:opacity 0.2s}
+  .add-btn:hover{opacity:0.88}
+  .flex-between{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;flex-wrap:wrap;gap:8px}
+  .modal-form input,.modal-form select,.modal-form textarea{width:100%;background:#0D0D14;border:1px solid var(--border);border-radius:8px;padding:8px 12px;color:var(--text-main);font-family:'Inter',sans-serif;font-size:0.9rem;outline:none;margin-bottom:10px}
+  .modal-form input:focus,.modal-form select:focus,.modal-form textarea:focus{border-color:var(--gold)}
+  .modal-form label{font-size:12px;color:var(--text-muted);display:block;margin-bottom:4px;letter-spacing:1px;text-transform:uppercase}
+
+  /* file upload real input */
+  .file-input-real{display:none}
+
+  /* ===== SCROLLBAR ===== */
+  ::-webkit-scrollbar{width:6px;height:6px}
+  ::-webkit-scrollbar-track{background:var(--bg-dark)}
+  ::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
+  ::-webkit-scrollbar-thumb:hover{background:#3a3850}
+</style>
+</head>
+<body>
+
+<!-- ===== LOGIN PAGE ===== -->
+<div id="loginPage">
+  <div class="logo-area">
+    <div class="logo-flame">🔥</div>
+    <div class="logo-title">GOFIT COACH ASAD</div>
+    <div class="logo-sub">Premium Fitness Platform</div>
+  </div>
+  <div class="login-card">
+    <div class="login-tabs">
+      <div class="login-tab active" onclick="switchTab('coach')">🏋️ COACH</div>
+      <div class="login-tab" onclick="switchTab('student')">👤 STUDENT</div>
+    </div>
+    <div class="input-group">
+      <label class="input-label">Mobile Number</label>
+      <input class="inp" type="tel" id="loginPhone" placeholder="+880 1XXX-XXXXXX">
+    </div>
+    <div class="input-group">
+      <label class="input-label">Full Name</label>
+      <input class="inp" type="text" id="loginName" placeholder="Your name">
+    </div>
+    <div class="input-group" id="passwordField">
+      <label class="input-label">Password</label>
+      <input class="inp" type="password" id="loginPass" placeholder="••••••••">
+    </div>
+    <button class="btn-login" onclick="doLogin()">LOGIN &rarr;</button>
+    <hr class="divider-line">
+    <button class="wa-btn" onclick="openWhatsApp()">
+      <i class="ti ti-brand-whatsapp"></i> Contact via WhatsApp — Coach Asad
+    </button>
+    <div class="contact-line" style="margin-top:1rem">
+      <i class="ti ti-phone" style="font-size:14px;vertical-align:-2px"></i>
+      <a href="tel:+8801737375695">+880 1737-375695</a>
+    </div>
+    <div onclick="openFacebook()" style="cursor:pointer;text-align:center;margin-top:1rem;padding:0.75rem;background:#0D0D14;border-radius:8px;border:1px solid var(--border)">
+      <span style="font-size:13px;color:#1877F2;font-family:'Rajdhani',sans-serif;font-weight:600">
+        📘 Facebook Highlights — Coach Asad
+      </span>
+    </div>
+  </div>
+</div>
+
+<!-- ===== APP SHELL ===== -->
+<div id="app">
+  <div class="top-bar">
+    <div class="top-logo">🔥 GOFIT COACH ASAD</div>
+    <div class="top-right">
+      <button class="notif-btn" onclick="showPage('notifications')" title="Notifications">
+        <i class="ti ti-bell"></i>
+        <div class="notif-dot" id="notifDot"></div>
+      </button>
+      <div class="avatar" id="userAvatar">CA</div>
+      <div id="userRoleBadge" class="role-badge">COACH</div>
+      <button class="logout-btn" onclick="doLogout()"><i class="ti ti-logout" style="font-size:12px;vertical-align:-1px"></i> Logout</button>
+    </div>
+  </div>
+  <div class="nav-bar" id="navBar"></div>
+  <div class="main">
+
+    <!-- DASHBOARD -->
+    <div class="page active" id="page-dashboard">
+      <div class="page-title">DASHBOARD</div>
+      <a class="fb-highlight" href="https://www.facebook.com/share/18uzPEtc5F/" target="_blank">
+        <i class="ti ti-brand-facebook" style="font-size:2rem;color:#fff"></i>
+        <div class="fb-text">
+          <div class="fb-text-main">📌 Facebook Highlights — Coach Asad</div>
+          <div class="fb-text-sub">Click to view highlights &bull; facebook.com/share/18uzPEtc5F/</div>
+        </div>
+      </a>
+      <div class="stat-grid" id="dashStats"></div>
+      <div class="grid2">
+        <div>
+          <div class="section-head">Recent Activity</div>
+          <div id="recentActivity"></div>
+        </div>
+        <div>
+          <div class="section-head">Quick Actions</div>
+          <div id="quickActions" style="display:flex;flex-direction:column;gap:8px"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- VIDEOS -->
+    <div class="page" id="page-videos">
+      <div class="flex-between">
+        <div class="page-title" style="margin-bottom:0">VIDEOS</div>
+        <button class="add-btn" id="uploadBtn" onclick="toggleUpload()" style="display:none">
+          <i class="ti ti-upload"></i> Upload
+        </button>
+      </div>
+      <div id="uploadArea" style="display:none;margin:1rem 0">
+        <div class="upload-zone" onclick="document.getElementById('videoFileInput').click()">
+          <div class="upload-icon"><i class="ti ti-video-plus"></i></div>
+          <div class="upload-text">Click to upload video</div>
+          <div style="font-size:12px;color:var(--text-muted);margin-top:4px">MP4, MOV, AVI — max 2GB</div>
+          <input type="file" id="videoFileInput" class="file-input-real" accept="video/*" onchange="handleVideoUpload(event)">
+        </div>
+        <div class="upload-zone" onclick="document.getElementById('attachFileInput').click()" style="padding:1.5rem">
+          <i class="ti ti-file-plus" style="font-size:1.5rem;color:var(--text-muted)"></i>
+          <span class="upload-text" style="margin-left:10px">Attach a File (PDF, DOC, Image...)</span>
+          <input type="file" id="attachFileInput" class="file-input-real" onchange="handleFileAttach(event)">
+        </div>
+      </div>
+      <div class="video-grid" id="videoGrid"></div>
+    </div>
+
+    <!-- DIET PLAN -->
+    <div class="page" id="page-diet">
+      <div class="flex-between">
+        <div class="page-title" style="margin-bottom:0">DIET PLAN</div>
+        <button class="add-btn" id="addMealBtn" onclick="showAddMealModal()" style="display:none">
+          <i class="ti ti-plus"></i> Add Meal
+        </button>
+      </div>
+      <div id="dietContent"></div>
+    </div>
+
+    <!-- STUDENTS (coach only) -->
+    <div class="page" id="page-students">
+      <div class="flex-between">
+        <div class="page-title" style="margin-bottom:0">STUDENTS</div>
+        <button class="add-btn" onclick="showAddStudentModal()"><i class="ti ti-user-plus"></i> Add Student</button>
+      </div>
+      <div id="studentsContent"></div>
+    </div>
+
+    <!-- NOTIFICATIONS -->
+    <div class="page" id="page-notifications">
+      <div class="page-title">NOTIFICATIONS</div>
+      <div class="card" id="notifList"></div>
+    </div>
+
+    <!-- MY PROGRESS (student) -->
+    <div class="page" id="page-progress">
+      <div class="page-title">MY PROGRESS</div>
+      <div id="progressContent"></div>
+    </div>
+
+    <!-- REVIEWS -->
+    <div class="page" id="page-reviews">
+      <div class="page-title">REVIEWS</div>
+      <div id="reviewsContent"></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===== VIDEO PLAYER MODAL ===== -->
+<div class="modal-overlay" id="playerModal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div class="modal-title" id="playerTitle">Video</div>
+      <button class="close-btn" onclick="closePlayer()"><i class="ti ti-x"></i></button>
+    </div>
+    <div class="video-player" id="videoPlayerArea">
+      <video id="realVideo" style="width:100%;height:100%;display:none" controls></video>
+      <div id="fakePoster" style="text-align:center">
+        <div style="font-size:4rem;margin-bottom:0.75rem">🎬</div>
+        <div style="color:var(--text-muted);font-size:14px">Video Player</div>
+        <div style="color:var(--text-muted);font-size:12px;margin-top:4px">Press play to start</div>
+      </div>
+    </div>
+    <div class="player-bar" id="playerBar" onclick="seekVideo(event)" title="Click to seek">
+      <div class="player-progress" id="playerProgress" style="width:0%"></div>
+      <div class="yellow-marks" id="yellowMarksContainer"></div>
+    </div>
+    <div class="player-controls">
+      <button class="ctrl-btn" onclick="togglePlay()" title="Play/Pause"><i class="ti ti-player-play" id="playIcon"></i></button>
+      <span class="time-display" id="timeDisplay">0:00 / 0:00</span>
+      <button class="mark-btn" onclick="markSection()">
+        <i class="ti ti-flag" style="font-size:14px"></i> Mark Unclear Section
+      </button>
+      <button class="ctrl-btn" onclick="downloadCurrentVideo()" title="Download"><i class="ti ti-download"></i></button>
+      <button class="ctrl-btn" onclick="shareCurrentWA()" title="Share on WhatsApp"><i class="ti ti-brand-whatsapp" style="color:#25D366"></i></button>
+    </div>
+    <div id="markedSectionsList" style="padding:0 1.25rem 0.5rem"></div>
+    <div style="padding:0 1.25rem 1.25rem">
+      <div class="card" style="padding:0.875rem">
+        <div style="font-size:13px;color:var(--text-muted);margin-bottom:0.5rem">Rate this video</div>
+        <div class="stars" id="videoStars">
+          <span class="star" onclick="rateStar(1)">★</span>
+          <span class="star" onclick="rateStar(2)">★</span>
+          <span class="star" onclick="rateStar(3)">★</span>
+          <span class="star" onclick="rateStar(4)">★</span>
+          <span class="star" onclick="rateStar(5)">★</span>
+        </div>
+        <textarea class="review-box" id="videoReviewText" placeholder="Comment on this video..."></textarea>
+        <button class="add-btn" style="margin-top:8px" onclick="submitVideoReview()"><i class="ti ti-send"></i> Submit</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== ADD MEAL MODAL ===== -->
+<div class="modal-overlay" id="addMealModal">
+  <div class="modal-box" style="max-width:480px">
+    <div class="modal-header">
+      <div class="modal-title">Add Meal to Diet Plan</div>
+      <button class="close-btn" onclick="closeModal('addMealModal')"><i class="ti ti-x"></i></button>
+    </div>
+    <div style="padding:1.25rem" class="modal-form">
+      <label>Day</label>
+      <select id="mealDay">
+        <option>Monday</option><option>Tuesday</option><option>Wednesday</option>
+        <option>Thursday</option><option>Friday</option><option>Saturday</option><option>Sunday</option>
+      </select>
+      <label>Meal Name</label>
+      <input type="text" id="mealName" placeholder="e.g. Lunch — Chicken + Rice">
+      <label>Calories</label>
+      <input type="text" id="mealCal" placeholder="e.g. 650 kcal">
+      <label>Notes (optional)</label>
+      <textarea id="mealNotes" placeholder="Additional instructions..."></textarea>
+      <button class="add-btn" style="width:100%;justify-content:center" onclick="addMeal()"><i class="ti ti-check"></i> Add Meal</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== ADD STUDENT MODAL ===== -->
+<div class="modal-overlay" id="addStudentModal">
+  <div class="modal-box" style="max-width:480px">
+    <div class="modal-header">
+      <div class="modal-title">Add New Student</div>
+      <button class="close-btn" onclick="closeModal('addStudentModal')"><i class="ti ti-x"></i></button>
+    </div>
+    <div style="padding:1.25rem" class="modal-form">
+      <label>Student Name</label>
+      <input type="text" id="newStudentName" placeholder="Full name">
+      <label>Mobile Number</label>
+      <input type="tel" id="newStudentPhone" placeholder="+880 1XXX-XXXXXX">
+      <label>Package</label>
+      <select id="newStudentPackage">
+        <option>Basic</option><option>Standard</option><option>Premium</option>
+      </select>
+      <button class="add-btn" style="width:100%;justify-content:center" onclick="addStudent()"><i class="ti ti-user-plus"></i> Add Student</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+// ============================================================
+// DATA STORE
+// ============================================================
+let currentRole = 'coach';
+let currentUser = 'Coach Asad';
+let currentProgress = 0;
+let isPlaying = false;
+let playerTimer = null;
+let markedSections = [];
+let currentVideoId = null;
+
+let videos = [
+  {id:1,title:'Chest & Triceps Full Workout',duration:'32:15',durationSec:1935,views:47,downloads:12,date:'May 12',tags:['Upper Body','Beginner'],url:''},
+  {id:2,title:'Core Strength — 10 Min HIIT',duration:'10:08',durationSec:608,views:93,downloads:34,date:'May 10',tags:['Core','HIIT'],url:''},
+  {id:3,title:'Back & Biceps Power Day',duration:'28:44',durationSec:1724,views:31,downloads:8,date:'May 7',tags:['Upper Body','Intermediate'],url:''},
+  {id:4,title:'Lower Body Mass Builder',duration:'40:02',durationSec:2402,views:55,downloads:19,date:'May 3',tags:['Legs','Advanced'],url:''},
+];
+
+let students = [
+  {name:'Rahim Khan',phone:'+8801711000111',joined:'May 1',status:'active',downloads:5,initials:'RK',package:'Premium'},
+  {name:'Farhan Ahmed',phone:'+8801722000222',joined:'Apr 28',status:'active',downloads:3,initials:'FA',package:'Standard'},
+  {name:'Nusrat Jahan',phone:'+8801733000333',joined:'May 14',status:'new',downloads:0,initials:'NJ',package:'Basic'},
+  {name:'Sakib Hasan',phone:'+8801744000444',joined:'Apr 15',status:'active',downloads:9,initials:'SH',package:'Premium'},
+  {name:'Mitu Begum',phone:'+8801755000555',joined:'May 8',status:'active',downloads:2,initials:'MB',package:'Standard'},
+];
+
+let dietPlan = [
+  {day:'Monday',meals:[
+    {name:'Breakfast — Oats + Banana Shake',cal:'420 kcal'},
+    {name:'Lunch — Chicken + Rice + Salad',cal:'680 kcal'},
+    {name:'Snack — Boiled Eggs (2) + Nuts',cal:'220 kcal'},
+    {name:'Dinner — Fish Curry + Brown Rice',cal:'580 kcal'}
+  ],progress:85},
+  {day:'Tuesday',meals:[
+    {name:'Breakfast — Egg White Omelette',cal:'310 kcal'},
+    {name:'Lunch — Red Meat + Vegetables',cal:'720 kcal'},
+    {name:'Snack — Greek Yogurt + Almonds',cal:'180 kcal'},
+    {name:'Dinner — Grilled Chicken Salad',cal:'440 kcal'}
+  ],progress:72},
+  {day:'Wednesday',meals:[
+    {name:'Breakfast — Protein Smoothie',cal:'380 kcal'},
+    {name:'Lunch — Dal + Rice + Chicken',cal:'650 kcal'},
+    {name:'Snack — Fruit Salad',cal:'140 kcal'},
+    {name:'Dinner — Lentil Soup + Roti',cal:'420 kcal'}
+  ],progress:60},
+  {day:'Thursday',meals:[
+    {name:'Breakfast — Paratha + Egg',cal:'450 kcal'},
+    {name:'Lunch — Beef Curry + Rice',cal:'750 kcal'},
+    {name:'Snack — Protein Bar + Water',cal:'200 kcal'},
+    {name:'Dinner — Steamed Fish + Veggies',cal:'500 kcal'}
+  ],progress:90},
+  {day:'Friday',meals:[
+    {name:'Breakfast — Oats + Milk',cal:'350 kcal'},
+    {name:'Lunch — Biriyani (small) + Salad',cal:'800 kcal'},
+    {name:'Snack — Banana + Peanut Butter',cal:'250 kcal'},
+    {name:'Dinner — Chicken Soup + Bread',cal:'430 kcal'}
+  ],progress:55},
+];
+
+let notifications = [
+  {icon:'ni-dl',iconI:'ti-download',text:'<b>Farhan Ahmed</b> downloaded "Core Strength — 10 Min HIIT"',time:'2 min ago'},
+  {icon:'ni-mark',iconI:'ti-flag',text:'<b>Rahim Khan</b> marked 0:47–1:23 as unclear in "Chest & Triceps"',time:'15 min ago'},
+  {icon:'ni-star',iconI:'ti-star',text:'<b>Sakib Hasan</b> gave 4 stars to "Back & Biceps Power Day"',time:'1 hr ago'},
+  {icon:'ni-dl',iconI:'ti-download',text:'<b>Mitu Begum</b> downloaded "Lower Body Mass Builder"',time:'2 hr ago'},
+  {icon:'ni-mark',iconI:'ti-flag',text:'<b>Nusrat Jahan</b> marked 12:10–13:45 as unclear in "Lower Body"',time:'Yesterday'},
+  {icon:'ni-star',iconI:'ti-star',text:'<b>Farhan Ahmed</b> rated "Core Strength" 5 stars',time:'Yesterday'},
+];
+
+// ============================================================
+// LOGIN
+// ============================================================
+function switchTab(role) {
+  currentRole = role;
+  document.querySelectorAll('.login-tab').forEach((t, i) => {
+    t.classList.toggle('active', (i === 0 && role === 'coach') || (i === 1 && role === 'student'));
+  });
+  document.getElementById('passwordField').style.display = role === 'coach' ? 'block' : 'none';
+}
+
+function doLogin() {
+  const name = document.getElementById('loginName').value.trim();
+  const phone = document.getElementById('loginPhone').value.trim();
+  if (!name || !phone) { toast('⚠️ Please enter your name and mobile number.'); return; }
+  currentUser = name;
+  document.getElementById('loginPage').style.display = 'none';
+  document.getElementById('app').style.display = 'flex';
+  const initials = name.split(' ').map(w => w[0]).join('').toUpperCase().slice(0, 2);
+  document.getElementById('userAvatar').textContent = initials;
+  document.getElementById('userRoleBadge').textContent = currentRole.toUpperCase();
+  buildNav();
+  buildDashboard();
+  buildVideos();
+  buildDiet();
+  buildNotifications();
+  if (currentRole === 'coach') buildStudents();
+  else buildProgress();
+  buildReviews();
+  showPage('dashboard');
+  toast('Welcome, ' + name + '! 💪🔥');
+}
+
+function doLogout() {
+  stopPlay();
+  document.getElementById('app').style.display = 'none';
+  document.getElementById('loginPage').style.display = 'flex';
+  document.getElementById('loginName').value = '';
+  document.getElementById('loginPhone').value = '';
+  document.getElementById('loginPass').value = '';
+}
+
+// ============================================================
+// NAVIGATION
+// ============================================================
+const coachNav = [
+  {id:'dashboard',icon:'ti-layout-dashboard',label:'Dashboard'},
+  {id:'videos',icon:'ti-video',label:'Videos'},
+  {id:'diet',icon:'ti-salad',label:'Diet Plan'},
+  {id:'students',icon:'ti-users',label:'Students'},
+  {id:'notifications',icon:'ti-bell',label:'Notifications'},
+  {id:'reviews',icon:'ti-star',label:'Reviews'},
+];
+const studentNav = [
+  {id:'dashboard',icon:'ti-layout-dashboard',label:'Dashboard'},
+  {id:'videos',icon:'ti-video',label:'Videos'},
+  {id:'diet',icon:'ti-salad',label:'Diet Plan'},
+  {id:'progress',icon:'ti-chart-line',label:'My Progress'},
+  {id:'notifications',icon:'ti-bell',label:'Notifications'},
+  {id:'reviews',icon:'ti-star',label:'Reviews'},
+];
+
+function buildNav() {
+  const nav = currentRole === 'coach' ? coachNav : studentNav;
+  const nb = document.getElementById('navBar');
+  nb.innerHTML = '';
+  nav.forEach(n => {
+    const d = document.createElement('div');
+    d.className = 'nav-item';
+    d.dataset.id = n.id;
+    d.innerHTML = `<i class="ti ${n.icon}" aria-hidden="true"></i>${n.label}`;
+    d.onclick = () => showPage(n.id);
+    nb.appendChild(d);
+  });
+}
+
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.toggle('active', n.dataset.id === id));
+  const p = document.getElementById('page-' + id);
+  if (p) p.classList.add('active');
+  if (id === 'notifications') document.getElementById('notifDot').style.display = 'none';
+}
+
+// ============================================================
+// DASHBOARD
+// ============================================================
+function buildDashboard() {
+  if (currentRole === 'coach') {
+    document.getElementById('dashStats').innerHTML = `
+      <div class="stat-card"><div class="stat-val">${students.length}</div><div class="stat-lbl">Total Students</div></div>
+      <div class="stat-card"><div class="stat-val">${videos.length}</div><div class="stat-lbl">Videos Uploaded</div></div>
+      <div class="stat-card"><div class="stat-val">${videos.reduce((a,v)=>a+v.downloads,0)}</div><div class="stat-lbl">Total Downloads</div></div>
+      <div class="stat-card"><div class="stat-val">${notifications.filter(n=>n.icon==='ni-mark').length}</div><div class="stat-lbl">Unclear Sections</div></div>
+    `;
+    document.getElementById('recentActivity').innerHTML = notifications.slice(0,5).map(n => `
+      <div style="display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--border)">
+        <i class="ti ${n.iconI}" style="color:var(--gold);margin-top:2px;font-size:16px;flex-shrink:0"></i>
+        <div style="font-size:13px">${n.text}<div style="font-size:11px;color:var(--text-muted);margin-top:2px">${n.time}</div></div>
+      </div>`).join('');
+    document.getElementById('quickActions').innerHTML = `
+      <button class="add-btn" onclick="showPage('videos');setTimeout(()=>{document.getElementById('uploadBtn').style.display='flex';toggleUpload()},100)"><i class="ti ti-upload"></i> Upload New Video</button>
+      <button class="add-btn" style="background:linear-gradient(135deg,#1a3a1a,#0a2a0a);color:#5cb85c" onclick="showPage('diet')"><i class="ti ti-salad"></i> Update Diet Plan</button>
+      <button class="add-btn" style="background:linear-gradient(135deg,#1a2a3a,#0a1a2a);color:var(--blue)" onclick="showPage('students')"><i class="ti ti-users"></i> View All Students</button>
+      <button class="wa-btn" style="width:auto;padding:8px 18px;border-radius:8px;font-size:0.85rem" onclick="openWhatsApp()"><i class="ti ti-brand-whatsapp"></i> WhatsApp</button>
+    `;
+  } else {
+    document.getElementById('dashStats').innerHTML = `
+      <div class="stat-card"><div class="stat-val">${videos.length}</div><div class="stat-lbl">Videos Available</div></div>
+      <div class="stat-card"><div class="stat-val">3</div><div class="stat-lbl">Downloaded</div></div>
+      <div class="stat-card"><div class="stat-val">2</div><div class="stat-lbl">Sections Marked</div></div>
+      <div class="stat-card"><div class="stat-val">72%</div><div class="stat-lbl">Diet Followed</div></div>
+    `;
+    document.getElementById('recentActivity').innerHTML = `
+      <div style="display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--border)">
+        <i class="ti ti-video" style="color:var(--gold);margin-top:2px;font-size:16px;flex-shrink:0"></i>
+        <div style="font-size:13px">New video: <b>Core Strength HIIT</b><div style="font-size:11px;color:var(--text-muted)">10 min ago</div></div>
+      </div>
+      <div style="display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--border)">
+        <i class="ti ti-salad" style="color:var(--gold);margin-top:2px;font-size:16px;flex-shrink:0"></i>
+        <div style="font-size:13px">Diet plan updated<div style="font-size:11px;color:var(--text-muted)">1 hr ago</div></div>
+      </div>
+      <div style="display:flex;gap:10px;padding:8px 0">
+        <i class="ti ti-trophy" style="color:var(--gold);margin-top:2px;font-size:16px;flex-shrink:0"></i>
+        <div style="font-size:13px">Keep going — you're 72% on diet!<div style="font-size:11px;color:var(--text-muted)">Today</div></div>
+      </div>`;
+    document.getElementById('quickActions').innerHTML = `
+      <button class="add-btn" onclick="showPage('videos')"><i class="ti ti-video"></i> Browse Videos</button>
+      <button class="add-btn" style="background:linear-gradient(135deg,#1a3a1a,#0a2a0a);color:#5cb85c" onclick="showPage('diet')"><i class="ti ti-salad"></i> View Diet Plan</button>
+      <button class="add-btn" style="background:linear-gradient(135deg,#2a2010,#1a1008);color:var(--gold)" onclick="showPage('progress')"><i class="ti ti-chart-line"></i> My Progress</button>
+      <button class="wa-btn" style="width:auto;padding:8px 18px;border-radius:8px;font-size:0.85rem" onclick="openWhatsApp()"><i class="ti ti-brand-whatsapp"></i> Contact Coach</button>
+    `;
+  }
+}
+
+// ============================================================
+// VIDEOS
+// ============================================================
+function buildVideos() {
+  if (currentRole === 'coach') document.getElementById('uploadBtn').style.display = 'flex';
+  renderVideoGrid();
+}
+
+function renderVideoGrid() {
+  const grid = document.getElementById('videoGrid');
+  grid.innerHTML = videos.map(v => `
+    <div class="video-card">
+      <div class="video-thumb" onclick="openPlayer(${v.id})">
+        <div class="play-btn"><i class="ti ti-player-play" style="font-size:20px;margin-left:3px"></i></div>
+        <div style="position:absolute;bottom:8px;right:10px;background:#000000AA;padding:2px 8px;border-radius:4px;font-size:12px;font-family:monospace">${v.duration}</div>
+        <div style="position:absolute;top:8px;left:8px;display:flex;gap:4px;flex-wrap:wrap">
+          ${v.tags.map(t => `<span style="background:#C9A84C22;border:1px solid #C9A84C44;border-radius:4px;padding:2px 6px;font-size:10px;color:var(--gold)">${t}</span>`).join('')}
+        </div>
+      </div>
+      <div class="video-info">
+        <div class="video-title">${v.title}</div>
+        <div class="video-meta">
+          <span><i class="ti ti-eye" style="font-size:12px;margin-right:2px"></i>${v.views}</span>
+          <span><i class="ti ti-download" style="font-size:12px;margin-right:2px"></i>${v.downloads}</span>
+          <span>${v.date}</span>
+        </div>
+        <div class="video-actions">
+          <button class="btn-sm btn-gold" onclick="openPlayer(${v.id})"><i class="ti ti-player-play" style="font-size:12px"></i> Watch</button>
+          <button class="btn-sm btn-green" onclick="downloadVideo(${v.id})"><i class="ti ti-download" style="font-size:12px"></i> Download</button>
+          <button class="btn-sm btn-wa" onclick="shareWA(${v.id})" title="Share on WhatsApp"><i class="ti ti-brand-whatsapp" style="font-size:13px"></i></button>
+          ${currentRole === 'coach' ? `<button class="btn-sm btn-red" onclick="deleteVideo(${v.id})" title="Delete"><i class="ti ti-trash" style="font-size:12px"></i></button>` : ''}
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+function toggleUpload() {
+  const ua = document.getElementById('uploadArea');
+  ua.style.display = ua.style.display === 'none' ? 'block' : 'none';
+}
+
+function handleVideoUpload(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const newId = videos.length + 1;
+  const url = URL.createObjectURL(file);
+  videos.unshift({
+    id: newId,
+    title: file.name.replace(/\.[^.]+$/, ''),
+    duration: '—:——',
+    durationSec: 0,
+    views: 0,
+    downloads: 0,
+    date: 'Today',
+    tags: ['New'],
+    url: url
+  });
+  renderVideoGrid();
+  document.getElementById('uploadArea').style.display = 'none';
+  toast('✅ Video uploaded: ' + file.name);
+  addNotif('ni-dl','ti-upload','New video uploaded: <b>' + file.name + '</b>','Just now');
+}
+
+function handleFileAttach(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  toast('📎 File attached: ' + file.name);
+  addNotif('ni-dl','ti-file','File attached: <b>' + file.name + '</b>','Just now');
+  document.getElementById('uploadArea').style.display = 'none';
+}
+
+function downloadVideo(id) {
+  const v = videos.find(x => x.id === id);
+  if (v.url) {
+    const a = document.createElement('a');
+    a.href = v.url;
+    a.download = v.title + '.mp4';
+    a.click();
+  }
+  v.downloads++;
+  toast('⬇️ Downloading "' + v.title + '"...');
+  addNotif('ni-dl', 'ti-download', '<b>' + currentUser + '</b> downloaded "' + v.title + '"', 'Just now');
+  renderVideoGrid();
+}
+
+function shareWA(id) {
+  const v = videos.find(x => x.id === id);
+  const msg = `🏋️ *Gofit Coach Asad*\n📹 ${v.title} (${v.duration})\n\nContact Coach Asad:\n📞 +880 1737-375695\n📘 facebook.com/share/18uzPEtc5F/`;
+  window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank');
+}
+
+function deleteVideo(id) {
+  if (!confirm('Delete this video?')) return;
+  videos = videos.filter(v => v.id !== id);
+  renderVideoGrid();
+  toast('🗑️ Video deleted.');
+}
+
+// ============================================================
+// PLAYER
+// ============================================================
+function openPlayer(id) {
+  currentVideoId = id;
+  markedSections = [];
+  currentProgress = 0;
+  const v = videos.find(x => x.id === id);
+  document.getElementById('playerTitle').textContent = v.title;
+  document.getElementById('markedSectionsList').innerHTML = '';
+  document.getElementById('yellowMarksContainer').innerHTML = '';
+  document.getElementById('playerProgress').style.width = '0%';
+  document.getElementById('timeDisplay').textContent = '0:00 / ' + v.duration;
+  document.getElementById('playIcon').className = 'ti ti-player-play';
+  isPlaying = false;
+
+  const realVid = document.getElementById('realVideo');
+  const fakePoster = document.getElementById('fakePoster');
+  if (v.url) {
+    realVid.src = v.url;
+    realVid.style.display = 'block';
+    fakePoster.style.display = 'none';
+    realVid.ontimeupdate = () => {
+      if (realVid.duration) {
+        currentProgress = (realVid.currentTime / realVid.duration) * 100;
+        document.getElementById('playerProgress').style.width = currentProgress + '%';
+        document.getElementById('timeDisplay').textContent = fmt(realVid.currentTime) + ' / ' + fmt(realVid.duration);
+      }
+    };
+  } else {
+    realVid.style.display = 'none';
+    fakePoster.style.display = 'block';
+  }
+
+  // reset stars
+  document.querySelectorAll('#videoStars .star').forEach(s => s.classList.remove('on'));
+  document.getElementById('videoReviewText').value = '';
+
+  document.getElementById('playerModal').classList.add('open');
+  v.views++;
+  renderVideoGrid();
+}
+
+function closePlayer() {
+  document.getElementById('playerModal').classList.remove('open');
+  stopPlay();
+  const realVid = document.getElementById('realVideo');
+  realVid.pause();
+  realVid.src = '';
+}
+
+function togglePlay() {
+  const v = videos.find(x => x.id === currentVideoId);
+  const realVid = document.getElementById('realVideo');
+  if (v && v.url) {
+    if (realVid.paused) { realVid.play(); document.getElementById('playIcon').className = 'ti ti-player-pause'; isPlaying = true; }
+    else { realVid.pause(); document.getElementById('playIcon').className = 'ti ti-player-play'; isPlaying = false; }
+  } else {
+    if (isPlaying) stopPlay(); else startFakePlay();
+  }
+}
+
+function startFakePlay() {
+  isPlaying = true;
+  document.getElementById('playIcon').className = 'ti ti-player-pause';
+  const v = videos.find(x => x.id === currentVideoId);
+  const totalSec = v ? v.durationSec || 212 : 212;
+  playerTimer = setInterval(() => {
+    currentProgress = Math.min(100, currentProgress + (100 / (totalSec * 10)));
+    document.getElementById('playerProgress').style.width = currentProgress + '%';
+    const cur = Math.round(totalSec * currentProgress / 100);
+    document.getElementById('timeDisplay').textContent = fmt(cur) + ' / ' + fmt(totalSec);
+    if (currentProgress >= 100) stopPlay();
+  }, 100);
+}
+
+function stopPlay() {
+  isPlaying = false;
+  document.getElementById('playIcon').className = 'ti ti-player-play';
+  clearInterval(playerTimer);
+}
+
+function seekVideo(e) {
+  const bar = document.getElementById('playerBar');
+  const rect = bar.getBoundingClientRect();
+  currentProgress = Math.max(0, Math.min(100, (e.clientX - rect.left) / rect.width * 100));
+  document.getElementById('playerProgress').style.width = currentProgress + '%';
+  const v = videos.find(x => x.id === currentVideoId);
+  const totalSec = v ? v.durationSec || 212 : 212;
+  const cur = Math.round(totalSec * currentProgress / 100);
+  document.getElementById('timeDisplay').textContent = fmt(cur) + ' / ' + fmt(totalSec);
+  const realVid = document.getElementById('realVideo');
+  if (!realVid.paused || realVid.src) realVid.currentTime = cur;
+}
+
+function markSection() {
+  const v = videos.find(x => x.id === currentVideoId);
+  const totalSec = v ? v.durationSec || 212 : 212;
+  const cur = Math.round(totalSec * currentProgress / 100);
+  const end = Math.min(totalSec, cur + 30);
+  const label = fmt(cur) + ' – ' + fmt(end);
+  markedSections.push({ start: currentProgress, label });
+  // yellow mark on bar
+  const mc = document.getElementById('yellowMarksContainer');
+  const ym = document.createElement('div');
+  ym.className = 'ym';
+  ym.style.left = currentProgress + '%';
+  mc.appendChild(ym);
+  // list
+  const ml = document.getElementById('markedSectionsList');
+  if (markedSections.length === 1) ml.innerHTML = '<div style="padding:0.5rem 0;font-size:12px;color:var(--text-muted)">Yellow-marked unclear sections:</div>';
+  const tag = document.createElement('span');
+  tag.className = 'mark-tag';
+  tag.innerHTML = `<i class="ti ti-flag" style="font-size:11px;color:var(--gold)"></i>${label}`;
+  ml.appendChild(tag);
+  // notify
+  if (currentRole === 'student') {
+    addNotif('ni-mark','ti-flag','<b>' + currentUser + '</b> marked ' + label + ' as unclear in "' + v.title + '"','Just now');
+  }
+  toast('🟡 Section marked & sent to Coach Asad!');
+}
+
+function downloadCurrentVideo() { if (currentVideoId) downloadVideo(currentVideoId); }
+function shareCurrentWA() { if (currentVideoId) shareWA(currentVideoId); }
+
+function rateStar(n) {
+  document.querySelectorAll('#videoStars .star').forEach((s, i) => s.classList.toggle('on', i < n));
+}
+
+function submitVideoReview() {
+  const v = videos.find(x => x.id === currentVideoId);
+  const rating = document.querySelectorAll('#videoStars .star.on').length;
+  if (!rating) { toast('⚠️ Please select a star rating.'); return; }
+  addNotif('ni-star','ti-star','<b>' + currentUser + '</b> rated "' + v.title + '" ' + rating + ' star(s)','Just now');
+  toast('⭐ Review submitted! Thank you.');
+  document.getElementById('videoReviewText').value = '';
+  document.querySelectorAll('#videoStars .star').forEach(s => s.classList.remove('on'));
+}
+
+// ============================================================
+// DIET PLAN
+// ============================================================
+function buildDiet() {
+  if (currentRole === 'coach') document.getElementById('addMealBtn').style.display = 'flex';
+  renderDiet();
+}
+
+function renderDiet() {
+  document.getElementById('dietContent').innerHTML = dietPlan.map(d => `
+    <div class="diet-day">
+      <div class="diet-day-header">
+        <div class="day-label">${d.day}</div>
+        <div style="font-size:12px;color:var(--text-muted)">${d.meals.reduce((a, m) => a + parseInt(m.cal), 0)} kcal total</div>
+      </div>
+      ${d.meals.map(m => `
+        <div class="meal-row">
+          <span class="meal-name"><i class="ti ti-bowl-chopsticks" style="font-size:13px;color:var(--gold);margin-right:6px;vertical-align:-1px"></i>${m.name}</span>
+          <span class="meal-cal">${m.cal}</span>
+        </div>`).join('')}
+      <div class="progress-bar" style="margin-top:10px"><div class="progress-fill" style="width:${d.progress}%"></div></div>
+      <div style="font-size:11px;color:var(--text-muted);margin-top:4px">${d.progress}% followed today</div>
+    </div>`).join('');
+}
+
+function showAddMealModal() { document.getElementById('addMealModal').classList.add('open'); }
+
+function addMeal() {
+  const day = document.getElementById('mealDay').value;
+  const name = document.getElementById('mealName').value.trim();
+  const cal = document.getElementById('mealCal').value.trim();
+  if (!name || !cal) { toast('⚠️ Please fill in meal name and calories.'); return; }
+  let dayObj = dietPlan.find(d => d.day === day);
+  if (!dayObj) { dayObj = { day, meals: [], progress: 0 }; dietPlan.push(dayObj); }
+  dayObj.meals.push({ name, cal });
+  closeModal('addMealModal');
+  renderDiet();
+  document.getElementById('mealName').value = '';
+  document.getElementById('mealCal').value = '';
+  document.getElementById('mealNotes').value = '';
+  toast('✅ Meal added to ' + day + '!');
+}
+
+// ============================================================
+// STUDENTS
+// ============================================================
+function buildStudents() { renderStudents(); }
+
+function renderStudents() {
+  document.getElementById('studentsContent').innerHTML = `
+    <div style="margin-bottom:1rem;font-size:13px;color:var(--text-muted)">${students.length} students enrolled</div>
+    ${students.map(s => `
+    <div class="student-row">
+      <div class="s-avatar">${s.initials}</div>
+      <div class="s-info">
+        <div class="s-name">${s.name}</div>
+        <div class="s-meta">${s.phone} &bull; Joined ${s.joined} &bull; ${s.downloads} downloads &bull; <span style="color:var(--gold)">${s.package}</span></div>
+      </div>
+      <span class="badge badge-${s.status}">${s.status.toUpperCase()}</span>
+      <button class="btn-sm btn-wa" onclick="window.open('https://wa.me/${s.phone.replace(/\D/g,'')}','_blank')">
+        <i class="ti ti-brand-whatsapp" style="font-size:13px"></i> Chat
+      </button>
+    </div>`).join('')}`;
+}
+
+function showAddStudentModal() { document.getElementById('addStudentModal').classList.add('open'); }
+
+function addStudent() {
+  const name = document.getElementById('newStudentName').value.trim();
+  const phone = document.getElementById('newStudentPhone').value.trim();
+  const pkg = document.getElementById('newStudentPackage').value;
+  if (!name || !phone) { toast('⚠️ Please enter name and phone.'); return; }
+  const initials = name.split(' ').map(w => w[0]).join('').toUpperCase().slice(0, 2);
+  students.push({ name, phone, joined: 'Today', status: 'new', downloads: 0, initials, package: pkg });
+  closeModal('addStudentModal');
+  renderStudents();
+  buildDashboard();
+  document.getElementById('newStudentName').value = '';
+  document.getElementById('newStudentPhone').value = '';
+  toast('✅ Student added: ' + name);
+}
+
+// ============================================================
+// NOTIFICATIONS
+// ============================================================
+function buildNotifications() {
+  document.getElementById('notifList').innerHTML = notifications.map(n => `
+    <div class="notif-item">
+      <div class="notif-icon ${n.icon}"><i class="ti ${n.iconI}" style="font-size:16px"></i></div>
+      <div class="notif-text">${n.text}<div class="notif-time">${n.time}</div></div>
+    </div>`).join('');
+  document.getElementById('notifDot').style.display = 'block';
+}
+
+function addNotif(icon, iconI, text, time) {
+  notifications.unshift({ icon, iconI, text, time });
+  buildNotifications();
+}
+
+// ============================================================
+// PROGRESS (student)
+// ============================================================
+function buildProgress() {
+  document.getElementById('progressContent').innerHTML = `
+    <div class="stat-grid">
+      <div class="stat-card"><div class="stat-val">12</div><div class="stat-lbl">Sessions Done</div></div>
+      <div class="stat-card"><div class="stat-val">3.2<span style="font-size:1rem">kg</span></div><div class="stat-lbl">Weight Lost</div></div>
+      <div class="stat-card"><div class="stat-val">72%</div><div class="stat-lbl">Diet Followed</div></div>
+      <div class="stat-card"><div class="stat-val">4.2<span style="font-size:1rem">★</span></div><div class="stat-lbl">Avg Rating</div></div>
+    </div>
+    <div class="section-head">Weekly Workout Activity</div>
+    <div class="card">
+      ${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map((d, i) => `
+        <div style="display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--border)">
+          <span style="width:36px;font-size:13px;color:var(--text-muted)">${d}</span>
+          <div style="flex:1;height:8px;background:#2A2835;border-radius:4px;overflow:hidden">
+            <div style="height:100%;background:linear-gradient(90deg,#C9A84C,#F0D080);border-radius:4px;width:${[90,75,60,80,55,100,30][i]}%"></div>
+          </div>
+          <span style="font-size:12px;color:var(--text-muted);width:34px;text-align:right">${[90,75,60,80,55,100,30][i]}%</span>
+        </div>`).join('')}
+    </div>
+    <div class="section-head">Body Measurements</div>
+    <div class="card">
+      ${[['Weight','82 kg → 78.8 kg','↓ 3.2 kg'],['Chest','104 cm → 100 cm','↓ 4 cm'],['Waist','91 cm → 86 cm','↓ 5 cm'],['Arms','36 cm → 38 cm','↑ 2 cm']].map(([l,v,d])=>`
+      <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);font-size:14px">
+        <span style="color:var(--text-muted)">${l}</span>
+        <span>${v}</span>
+        <span style="color:${d.startsWith('↓')?'#5cb85c':'var(--gold)'};font-weight:600">${d}</span>
+      </div>`).join('')}
+    </div>`;
+}
+
+// ============================================================
+// REVIEWS
+// ============================================================
+function buildReviews() {
+  const sampleReviews = [
+    {name:'Farhan Ahmed',rating:5,text:'Excellent coaching! The diet plans are very detailed and easy to follow. Lost 5 kg in 6 weeks!',date:'May 13',initials:'FA'},
+    {name:'Sakib Hasan',rating:4,text:'Videos are very clear and helpful. Coach Asad explains everything step by step. Highly recommend.',date:'May 10',initials:'SH'},
+    {name:'Rahim Khan',rating:5,text:'Lost 4 kg in one month! The program is very effective. Great support from Coach Asad.',date:'May 5',initials:'RK'},
+  ];
+  const avgRating = (sampleReviews.reduce((a,r)=>a+r.rating,0)/sampleReviews.length).toFixed(1);
+  document.getElementById('reviewsContent').innerHTML = `
+    <div class="card" style="margin-bottom:1.5rem;text-align:center;padding:2rem">
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:4rem;color:var(--gold);line-height:1">${avgRating}</div>
+      <div style="font-size:1.5rem;color:var(--gold);margin:4px 0">${'★'.repeat(Math.round(avgRating))}${'☆'.repeat(5-Math.round(avgRating))}</div>
+      <div style="font-size:13px;color:var(--text-muted)">${sampleReviews.length} reviews &bull; Gofit Coach Asad</div>
+    </div>
+    <div class="section-head">Leave a Review</div>
+    <div class="card" style="margin-bottom:1.5rem">
+      <div style="font-size:13px;color:var(--text-muted);margin-bottom:0.5rem">Your overall rating</div>
+      <div class="stars" id="mainStars">
+        ${[1,2,3,4,5].map(i=>`<span class="star" onclick="rateMain(${i})">★</span>`).join('')}
+      </div>
+      <textarea class="review-box" id="mainReviewText" placeholder="Share your experience with Coach Asad and Gofit platform..."></textarea>
+      <button class="add-btn" style="margin-top:0.75rem" onclick="submitMainReview()"><i class="ti ti-send"></i> Submit Review</button>
+    </div>
+    <div class="section-head">Recent Reviews</div>
+    ${sampleReviews.map(r=>`
+    <div class="card" style="margin-bottom:0.75rem">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px">
+        <div class="s-avatar" style="width:38px;height:38px;font-size:0.8rem">${r.initials}</div>
+        <div style="flex:1">
+          <div style="font-family:'Rajdhani',sans-serif;font-weight:600;font-size:0.95rem">${r.name}</div>
+          <div style="font-size:11px;color:var(--text-muted)">${r.date}</div>
+        </div>
+        <div style="color:var(--gold);font-size:1rem">${'★'.repeat(r.rating)}${'☆'.repeat(5-r.rating)}</div>
+      </div>
+      <div style="font-size:13px;color:var(--text-muted);line-height:1.6">${r.text}</div>
+    </div>`).join('')}`;
+}
+
+function rateMain(n) {
+  document.querySelectorAll('#mainStars .star').forEach((s, i) => s.classList.toggle('on', i < n));
+}
+
+function submitMainReview() {
+  const rating = document.querySelectorAll('#mainStars .star.on').length;
+  if (!rating) { toast('⚠️ Please select a star rating.'); return; }
+  toast('⭐ Thank you for your ' + rating + '-star review!');
+  document.getElementById('mainReviewText').value = '';
+  document.querySelectorAll('#mainStars .star').forEach(s => s.classList.remove('on'));
+}
+
+// ============================================================
+// UTILITIES
+// ============================================================
+function fmt(s) {
+  s = Math.round(s);
+  return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+}
+
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(t._timer);
+  t._timer = setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+function openFacebook() { window.open('https://www.facebook.com/share/18uzPEtc5F/', '_blank'); }
+function openWhatsApp() { window.open('https://wa.me/8801737375695', '_blank'); }
+
+// Close modals on overlay click
+document.querySelectorAll('.modal-overlay').forEach(m => {
+  m.addEventListener('click', e => { if (e.target === m) m.classList.remove('open'); });
+});
+</script>
+</body>
+</html>
